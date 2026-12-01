@@ -1793,3 +1793,484 @@ label[for="item-stock"] {
     }
 }
 
+
+@layer components {
+    body {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        min-block-size: 100dvh;
+        min-inline-size: 320px;
+    }
+
+    body > header {
+        grid-area: header;
+        min-inline-size: 0;
+    }
+
+    body > main {
+        grid-area: main;
+        min-inline-size: 0;
+    }
+
+    body > footer {
+        grid-area: footer;
+        min-inline-size: 0;
+        margin-block-end: 0;
+    }
+
+    body:has(> .top-bar) > .top-bar {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 2;
+    }
+
+    body:has(> .top-bar) > .main-header {
+        margin-block-start: 2.5rem;
+    }
+
+    body > header:not(.main-header),
+    body > main:not(.site-container) {
+        margin-block: 0;
+    }
+}
+
+@layer components {
+    .content-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        align-items: start;
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    .content-wrapper > .sidebar,
+    .content-wrapper > .catalog-section {
+        min-inline-size: 0;
+        inline-size: auto;
+    }
+
+    .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+        grid-auto-rows: auto;
+        align-items: stretch;
+        gap: 1rem;
+        margin: 0;
+        min-inline-size: 0;
+    }
+
+    .movie-card {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 7;
+        min-inline-size: 0;
+        inline-size: auto;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .movie-card > header,
+    .movie-card > figure,
+    .movie-card > p {
+        min-inline-size: 0;
+    }
+}
+
+@layer components {
+    .content-wrapper {
+        grid-template-columns: minmax(min-content, 1fr) minmax(0, 3fr);
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    }
+}
+
+@layer components {
+    .main-header {
+        padding: 0.6rem 1.25rem;
+    }
+
+    .header-container {
+        max-inline-size: 850px;
+    }
+}
+
+@layer components {
+    .main-header {
+        inline-size: calc(100% - 2rem);
+        max-inline-size: var(--content-width);
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+
+    .header-container {
+        max-inline-size: 100%;
+    }
+}
+
+@layer components {
+    .main-header,
+    body > header:not(.main-header),
+    body > main,
+    body > main > .site-container {
+        inline-size: calc(100% - 2rem);
+        max-inline-size: var(--content-width);
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+
+    .main-header {
+        padding: 0.6rem 1.25rem;
+    }
+
+    .header-container {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        margin-inline: auto;
+    }
+
+    .site-container {
+        inline-size: calc(100% - 2rem);
+        max-inline-size: var(--content-width);
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+}
+
+@layer components {
+    body:has(> header:not(.main-header)) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        row-gap: 1.5rem;
+        align-content: start;
+    }
+
+    body:has(> header:not(.main-header)) > header {
+        grid-area: header;
+        margin: 1.5rem auto 0;
+    }
+
+    body:has(> header:not(.main-header)) > main {
+        grid-area: main;
+        margin: 0 auto;
+        align-self: start;
+    }
+
+    body:has(> header:not(.main-header)) > footer {
+        grid-area: footer;
+        margin: 0 auto;
+    }
+}
+
+@layer components {
+    body:has(> .top-bar) > .main-header {
+        inline-size: calc(100% - 2rem);
+        max-inline-size: var(--content-width);
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+
+    body:has(> .top-bar) > .main-header > .header-container {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@layer components {
+    .site-container > article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    .site-container > article > header,
+    .site-container > article > nav,
+    .site-container > article > .details-layout,
+    .site-container > article > #versions,
+    .site-container > article > #review {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+
+    .details-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        align-items: start;
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    .details-layout > section,
+    .details-info,
+    .details-info > section {
+        min-inline-size: 0;
+    }
+
+    .details-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+        align-items: start;
+        gap: 1.5rem;
+    }
+
+    .details-info dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem 1rem;
+    }
+
+    .details-info dt,
+    .details-info dd {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@layer components {
+    #review form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 1.25rem;
+        min-inline-size: 0;
+    }
+
+    #review form fieldset {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+        gap: 0.75rem 1rem;
+        min-inline-size: 0;
+    }
+
+    #review form fieldset legend {
+        grid-column: 1 / -1;
+    }
+
+    #review form fieldset p,
+    #review form fieldset > label,
+    #review form fieldset > textarea {
+        min-inline-size: 0;
+    }
+
+    #review form fieldset p:has(textarea),
+    #review form fieldset p:has(input[type="checkbox"]),
+    #review form fieldset > p:has(input[type="radio"]) {
+        grid-column: 1 / -1;
+    }
+
+    #review form textarea,
+    #review form input:not([type="radio"]):not([type="checkbox"]) {
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+
+    #review form textarea {
+        inline-size: 100%;
+    }
+
+    #review form button {
+        justify-self: start;
+    }
+}
+
+@layer components {
+    #item-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    #item-form fieldset {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem 1.25rem;
+        min-inline-size: 0;
+    }
+
+    #item-form legend {
+        grid-column: 1 / -1;
+    }
+
+    #item-form fieldset > p {
+        min-inline-size: 0;
+        margin-block: 0.5rem;
+    }
+
+    #item-form fieldset > p:has(textarea),
+    #item-form fieldset > p:has(input[type="checkbox"]),
+    #item-form fieldset > p[id$="-hint"] {
+        grid-column: 1 / -1;
+    }
+
+    #item-form input:not([type="checkbox"]),
+    #item-form select,
+    #item-form textarea {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+
+    #item-form > p:last-child {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), max-content));
+        gap: 0.75rem;
+        margin: 0;
+    }
+}
+
+@layer components {
+    #item-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    #item-form fieldset {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem 1.25rem;
+        min-inline-size: 0;
+    }
+
+    #item-form legend {
+        grid-column: 1 / -1;
+    }
+
+    #item-form fieldset > p {
+        min-inline-size: 0;
+        margin-block: 0.5rem;
+    }
+
+    #item-form fieldset > p:has(textarea),
+    #item-form fieldset > p:has(input[type="checkbox"]),
+    #item-form fieldset > p[id$="-hint"] {
+        grid-column: 1 / -1;
+    }
+
+    #item-form input:not([type="checkbox"]),
+    #item-form select,
+    #item-form textarea {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+
+    #item-form > p:last-child {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), max-content));
+        gap: 0.75rem;
+        margin: 0;
+    }
+}
+
+@layer components {
+    body:has(form[action="admin.html"]) form[action="admin.html"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] fieldset {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem 1.25rem;
+        min-inline-size: 0;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] legend {
+        grid-column: 1 / -1;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] fieldset > p {
+        min-inline-size: 0;
+        margin-block: 0.5rem;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] fieldset > p:has(textarea),
+    body:has(form[action="admin.html"]) form[action="admin.html"] fieldset > p:has(input[type="checkbox"]) {
+        grid-column: 1 / -1;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] input:not([type="checkbox"]),
+    body:has(form[action="admin.html"]) form[action="admin.html"] select,
+    body:has(form[action="admin.html"]) form[action="admin.html"] textarea {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+
+    body:has(form[action="admin.html"]) form[action="admin.html"] > p:last-child {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), max-content));
+        gap: 0.75rem;
+        margin: 0;
+    }
+}
+
+@layer components {
+    .catalog-grid > .movie-card:nth-child(3n + 1) {
+        border-block-start: 3px solid var(--color-primary, currentColor);
+    }
+
+    .catalog-section {
+        position: relative;
+    }
+
+    .catalog-section::before {
+        content: "";
+        position: absolute;
+        inset-block-start: -0.5rem;
+        inset-inline-start: 0;
+        inline-size: 3rem;
+        block-size: 3px;
+        background: currentColor;
+        opacity: 0.45;
+        pointer-events: none;
+    }
+}
+
+
+
+
+
+/* CSS Grid: адаптивне розташування каталогу та бокової панелі */
+@layer components {
+    .content-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    }
+}
+
+@layer components {
+    .content-wrapper {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    }
+}
+
+@layer components {
+    .content-wrapper {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+}
+
+@layer components {
+    .content-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    }
+}
