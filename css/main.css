@@ -2274,3 +2274,111 @@ label[for="item-stock"] {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     }
 }
+
+/* === Нове компонування каталогу: фільтри зверху === */
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.content-wrapper > .sidebar {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.content-wrapper > .catalog-section {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Фільтри розташовуються горизонтально */
+.category-chips {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+/* Три картки в одному рядку */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Оформлення карток */
+.catalog-grid > .movie-card {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+    min-width: 0;
+    width: 100%;
+}
+
+.catalog-grid > .movie-card figure {
+    width: 100%;
+}
+
+.catalog-grid > .movie-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Планшети: дві картки */
+@media (max-width: 900px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Телефони: одна картка */
+@media (max-width: 560px) {
+    .catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Однаковий розмір постерів без обрізання */
+.catalog-grid > .movie-card figure {
+    width: 100%;
+    height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.catalog-grid > .movie-card figure img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.catalog-grid > .movie-card figure figcaption {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 560px) {
+    .catalog-grid > .movie-card figure {
+        height: auto;
+    }
+
+    .catalog-grid > .movie-card figure img {
+        height: 360px;
+    }
+}
