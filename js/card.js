@@ -1,11 +1,34 @@
-﻿import {
+import {
     formatNumber,
     formatDuration,
     formatDate,
     buildDetailsUrl
 } from "./format.js";
 
-export function createCard(movie, template) {
+export function createCard(movie, template, query = "") {
+    const normalizedQuery = query.trim().toLocaleLowerCase("uk-UA");
+
+    function highlightTitle(title) {
+        if (!normalizedQuery) {
+            return [document.createTextNode(title)];
+        }
+
+        const lowerTitle = title.toLocaleLowerCase("uk-UA");
+        const index = lowerTitle.indexOf(normalizedQuery);
+
+        if (index === -1) {
+            return [document.createTextNode(title)];
+        }
+
+        const mark = document.createElement("mark");
+        mark.textContent = title.slice(index, index + normalizedQuery.length);
+
+        return [
+            document.createTextNode(title.slice(0, index)),
+            mark,
+            document.createTextNode(title.slice(index + normalizedQuery.length))
+        ];
+    }
     const fragment = template.content.cloneNode(true);
 
     const article = fragment.querySelector(".movie-card");
@@ -25,19 +48,21 @@ export function createCard(movie, template) {
     article.dataset.inStock = String(movie.inStock);
 
     link.href = buildDetailsUrl(movie.code);
-    link.textContent = movie.title;
+    link.replaceChildren(...highlightTitle(movie.title));
 
     image.src = movie.imageUrl;
     image.alt = movie.imageAlt;
     image.title = movie.title;
 
-    caption.textContent = `Постер: ${movie.title}`;
+    const posterLabel = document.createElement("strong");
+    posterLabel.textContent = "Постер: ";
+    caption.replaceChildren(posterLabel, document.createTextNode(movie.title));
 
     category.value = movie.category;
     category.textContent = movie.category;
 
     year.dateTime = String(movie.releaseYear);
-    year.textContent = formatNumber(movie.releaseYear);
+    year.textContent = String(movie.releaseYear);
 
     duration.value = movie.duration ?? "";
     duration.textContent = movie.type === "series"

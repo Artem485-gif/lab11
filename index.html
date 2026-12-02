@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
@@ -52,46 +52,81 @@
 
                 <!-- Бічне меню -->
                 <aside class="sidebar" id="filters">
+    <h2>Пошук і фільтри</h2>
 
-                    <h2>---ФІЛЬТРИ---</h2>
+    <form id="filter-form">
+        <div class="filter-group">
+            <label for="search-input">Пошук фільму або серіалу</label>
+            <input
+                type="search"
+                id="search-input"
+                name="query"
+                placeholder="Введіть назву або опис..."
+                autocomplete="off"
+            >
+        </div>
 
-                                        <fieldset class="category-filter">
-                        <legend>Категорії фільмів</legend>
+        <div class="filter-group">
+            <label for="sort-select">Сортування</label>
+            <select id="sort-select" name="sort">
+                <option value="title-asc">За назвою (А–Я)</option>
+                <option value="year-asc">За роком (від старих)</option>
+                <option value="year-desc">За роком (від нових)</option>
+                <option value="duration-asc">За тривалістю (зростання)</option>
+                <option value="duration-desc">За тривалістю (спадання)</option>
+                <option value="added-desc">За датою додавання</option>
+            </select>
+        </div>
 
-                        <div class="category-chips">
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="all" checked>
-                                <span>Усі фільми</span>
-                            </label>
+        <fieldset class="category-filter">
+            <legend>Категорії фільмів</legend>
 
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="фантастика">
-                                <span>Фантастика</span>
-                            </label>
+            <div class="category-chips">
+                <label class="category-chip">
+                    <input type="radio" name="category" value="all" checked>
+                    <span>Усі фільми</span>
+                </label>
 
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="трилер">
-                                <span>Трилер</span>
-                            </label>
+                <label class="category-chip">
+                    <input type="radio" name="category" value="фантастика">
+                    <span>Фантастика</span>
+                </label>
 
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="драма">
-                                <span>Драма</span>
-                            </label>
+                <label class="category-chip">
+                    <input type="radio" name="category" value="трилер">
+                    <span>Трилер</span>
+                </label>
 
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="бойовик">
-                                <span>Бойовик</span>
-                            </label>
+                <label class="category-chip">
+                    <input type="radio" name="category" value="драма">
+                    <span>Драма</span>
+                </label>
 
-                            <label class="category-chip">
-                                <input type="checkbox" name="genre" value="комедія">
-                                <span>Комедія</span>
-                            </label>
-                        </div>
-                    </fieldset>
+                <label class="category-chip">
+                    <input type="radio" name="category" value="бойовик">
+                    <span>Бойовик</span>
+                </label>
 
-                </aside>
+                <label class="category-chip">
+                    <input type="radio" name="category" value="комедія">
+                    <span>Комедія</span>
+                </label>
+
+                <label class="category-chip">
+                    <input type="radio" name="category" value="фентезі">
+                    <span>Фентезі</span>
+                </label>
+
+                <label class="category-chip">
+                    <input type="radio" name="category" value="анімація">
+                    <span>Анімація</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <button type="reset" id="reset-filters">Скинути фільтри</button>
+    </form>
+</aside>
 
 
                 <!-- Каталог -->
@@ -101,7 +136,40 @@
                         Каталог фільмів та серіалів
                     </h2>
 
-                    <div class="catalog-grid" id="catalog-list">
+                    <button type="button" id="open-stats" class="stats-open-button">
+    Статистика
+</button>
+
+<dialog id="stats-dialog" class="stats-dialog" aria-labelledby="stats-title">
+    <div class="stats-modal">
+        <div class="stats-modal-header">
+            <h2 id="stats-title">Статистика каталогу</h2>
+            <button type="button" id="close-stats" class="stats-close-button" aria-label="Закрити">
+                ×
+            </button>
+        </div>
+
+        <dl class="stats-list">
+            <div>
+                <dt>Переглянуто:</dt>
+                <dd id="stats-watched-count">0</dd>
+            </div>
+            <div>
+                <dt>Середня тривалість фільму:</dt>
+                <dd id="stats-average-duration">—</dd>
+            </div>
+            <div>
+                <dt>Загальний час перегляду:</dt>
+                <dd id="stats-total-viewing-time">0 хв</dd>
+            </div>
+            <div>
+                <dt>Кількість за жанрами:</dt>
+                <dd id="stats-by-category">—</dd>
+            </div>
+        </dl>
+    </div>
+</dialog>
+<div class="catalog-grid" id="catalog-list">
 </div>
 
 <noscript>
@@ -122,22 +190,22 @@
         </figure>
 
         <p>
-            Жанр:
+            <strong>Жанр:</strong>
             <data class="movie-category" value=""></data>
         </p>
 
         <p>
-            Рік:
+            <strong>Рік:</strong>
             <time class="movie-year" datetime=""></time>
         </p>
 
         <p>
-            Тривалість:
+            <strong>Тривалість:</strong>
             <data class="movie-duration" value=""></data>
         </p>
 
         <p>
-            Додано:
+            <strong>Додано:</strong>
             <time class="movie-date" datetime=""></time>
         </p>
 

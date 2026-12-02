@@ -1,17 +1,39 @@
-﻿import { createCard } from "./card.js";
+import { createCard } from "./card.js";
 
-export function createEmptyState(message = "У каталозі поки немає позицій.") {
+export function createEmptyState(query = "", onReset = () => {}) {
+    const container = document.createElement("section");
+    container.className = "catalog-empty";
+
+    const title = document.createElement("h3");
+    title.textContent = "За вашим запитом нічого не знайдено!";
+
     const paragraph = document.createElement("p");
-    paragraph.className = "catalog-empty";
-    paragraph.textContent = message;
 
-    return paragraph;
+    paragraph.textContent = query.trim()
+        ? `За запитом «${query.trim()}» фільмів або серіалів не знайдено.`
+        : "За вибраними фільтрами фільмів або серіалів не знайдено.";
+
+    const resetButton = document.createElement("button");
+    resetButton.type = "button";
+    resetButton.className = "empty-reset-button";
+    resetButton.textContent = "Скинути фільтри";
+    resetButton.addEventListener("click", onReset);
+
+    container.append(title, paragraph, resetButton);
+
+    return container;
 }
 
-export function renderCatalog(movies, catalog, template) {
+export function renderCatalog(
+    movies,
+    catalog,
+    template,
+    query = "",
+    onReset = () => {}
+) {
     if (!Array.isArray(movies) || movies.length === 0) {
         catalog.replaceChildren(
-            createEmptyState("У каталозі поки немає фільмів або серіалів.")
+            createEmptyState(query, onReset)
         );
 
         return 0;
@@ -20,7 +42,7 @@ export function renderCatalog(movies, catalog, template) {
     const fragment = document.createDocumentFragment();
 
     movies.forEach((movie) => {
-        fragment.appendChild(createCard(movie, template));
+        fragment.appendChild(createCard(movie, template, query));
     });
 
     catalog.replaceChildren(fragment);
