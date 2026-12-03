@@ -1,0 +1,195 @@
+﻿export function validateCode(value) {
+    const code = String(value ?? "").trim();
+
+    if (!code) {
+        return "Введіть код матеріалу.";
+    }
+
+    if (!/^MOV-[0-9]{3}$/.test(code)) {
+        return "Код повинен мати формат MOV-001.";
+    }
+
+    return "";
+}
+
+export function validateTitle(value) {
+    const title = String(value ?? "").trim();
+
+    if (!title) {
+        return "Введіть назву фільму або серіалу.";
+    }
+
+    if (title.length < 2) {
+        return "Назва повинна містити щонайменше 2 символи.";
+    }
+
+    if (title.length > 100) {
+        return "Назва не повинна перевищувати 100 символів.";
+    }
+
+    return "";
+}
+
+export function validateUnique(value, existingValues, currentValue = "") {
+    const normalizedValue = String(value ?? "").trim().toLocaleLowerCase("uk");
+    const normalizedCurrent = String(currentValue ?? "").trim().toLocaleLowerCase("uk");
+
+    if (!normalizedValue) {
+        return "";
+    }
+
+    const isDuplicate = existingValues.some((item) => {
+        const normalizedItem = String(item ?? "").trim().toLocaleLowerCase("uk");
+
+        return normalizedItem === normalizedValue &&
+            normalizedItem !== normalizedCurrent;
+    });
+
+    return isDuplicate ? "Таке значення вже використовується." : "";
+}
+
+export function validateYear(value, currentYear = new Date().getFullYear()) {
+    const year = Number(value);
+
+    if (String(value ?? "").trim() === "") {
+        return "Вкажіть рік виходу.";
+    }
+
+    if (!Number.isInteger(year)) {
+        return "Рік повинен бути цілим числом.";
+    }
+
+    if (year < 1888 || year > currentYear + 1) {
+        return `Рік повинен бути в межах від 1888 до ${currentYear + 1}.`;
+    }
+
+    return "";
+}
+
+export function validateDuration(value) {
+    const duration = Number(value);
+
+    if (String(value ?? "").trim() === "") {
+        return "Вкажіть тривалість у хвилинах.";
+    }
+
+    if (!Number.isInteger(duration) || duration < 1 || duration > 600) {
+        return "Тривалість повинна бути цілим числом від 1 до 600 хвилин.";
+    }
+
+    return "";
+}
+
+export function validateDescription(value) {
+    const description = String(value ?? "").trim();
+
+    if (!description) {
+        return "Введіть опис.";
+    }
+
+    if (description.length < 10) {
+        return "Опис повинен містити щонайменше 10 символів без крайніх пробілів.";
+    }
+
+    if (description.length > 1000) {
+        return "Опис не повинен перевищувати 1000 символів.";
+    }
+
+    return "";
+}
+
+export function validateSeasons(type, seasons) {
+    const seasonList = Array.isArray(seasons) ? seasons : [];
+
+    if (type === "series" && seasonList.length === 0) {
+        return "Для серіалу потрібно додати хоча б один сезон.";
+    }
+
+    if (type === "film" && seasonList.length > 0) {
+        return "Для фільму список сезонів повинен бути порожнім.";
+    }
+
+    if (type !== "film" && type !== "series") {
+        return "Оберіть тип матеріалу: фільм або серіал.";
+    }
+
+    return "";
+}
+
+export function validateWatchedWith(value) {
+    const watchedWith = String(value ?? "").trim();
+
+    if (!watchedWith) {
+        return "Вкажіть, з ким ви дивилися матеріал.";
+    }
+
+    if (watchedWith.length > 40) {
+        return "Це поле не повинно перевищувати 40 символів.";
+    }
+
+    return "";
+}
+
+export function validateEmail(value) {
+    const email = String(value ?? "").trim();
+
+    if (!email) {
+        return "Введіть електронну пошту.";
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return "Введіть коректну адресу електронної пошти.";
+    }
+
+    return "";
+}
+
+export function validatePhone(value) {
+    const phone = String(value ?? "").trim();
+
+    if (!phone) {
+        return "";
+    }
+
+    if (!/^\+?[0-9\s()-]{7,20}$/.test(phone)) {
+        return "Введіть коректний номер телефону.";
+    }
+
+    return "";
+}
+
+export function validateRating(value) {
+    const rating = Number(value);
+
+    if (!value) {
+        return "Оберіть оцінку від 1 до 5.";
+    }
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        return "Оцінка повинна бути від 1 до 5.";
+    }
+
+    return "";
+}
+
+export function validateReview(value) {
+    const review = String(value ?? "").trim();
+
+    if (!review) {
+        return "Напишіть свій відгук.";
+    }
+
+    if (review.length < 20) {
+        return "Відгук повинен містити щонайменше 20 символів без крайніх пробілів.";
+    }
+
+    if (review.length > 1000) {
+        return "Відгук не повинен перевищувати 1000 символів.";
+    }
+
+    return "";
+}
+
+export function validateConsent(checked) {
+    return checked ? "" : "Потрібно погодитися з правилами публікації відгуків.";
+}

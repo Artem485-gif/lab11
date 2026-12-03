@@ -1,6 +1,15 @@
 ﻿import { movies } from "./data.js";
 import { formatNumber, formatDuration, formatDate } from "./format.js";
 import { requireElement } from "./dom.js";
+import {
+    validateWatchedWith,
+    validateEmail,
+    validatePhone,
+    validateRating,
+    validateReview,
+    validateConsent
+} from "./validators.js";
+import { setupFormValidation } from "./form-validation.js";
 
 const params = new URLSearchParams(window.location.search);
 const movieId = params.get("id");
@@ -106,3 +115,73 @@ if (!movie) {
 }
 
 console.log(`Сторінка деталей завантажена: ${movie ? movie.code : "позицію не знайдено"}`);
+
+
+// Валідація форми відгуку
+const reviewForm = document.querySelector("#review form");
+
+if (reviewForm) {
+    const reviewValidators = {
+        name(value) {
+            const name = String(value ?? "").trim();
+
+            if (name.length < 2) {
+                return "Ім'я повинно містити щонайменше 2 символи.";
+            }
+
+            if (name.length > 50) {
+                return "Ім'я не повинно перевищувати 50 символів.";
+            }
+
+            return "";
+        },
+
+        email: validateEmail,
+        phone: validatePhone,
+        rating: validateRating,
+        watchedWith: validateWatchedWith,
+        review: validateReview,
+        agreement: validateConsent
+    };
+
+    const reviewValidation = setupFormValidation(
+        reviewForm,
+        reviewValidators
+    );
+
+    reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!reviewValidation.validateForm()) {
+            return;
+        }
+
+        let successMessage = reviewForm.nextElementSibling;
+
+        if (!successMessage?.classList.contains("success-message")) {
+            successMessage = document.createElement("p");
+            successMessage.className = "success-message";
+            successMessage.setAttribute("role", "status");
+            reviewForm.insertAdjacentElement("afterend", successMessage);
+        }
+
+        successMessage.textContent =
+            "Відгук успішно перевірено! Усі поля заповнені правильно.";
+    });
+
+    reviewForm.addEventListener("input", () => {
+        const successMessage = reviewForm.nextElementSibling;
+
+        if (successMessage?.classList.contains("success-message")) {
+            successMessage.remove();
+        }
+    });
+
+    reviewForm.addEventListener("reset", () => {
+        const successMessage = reviewForm.nextElementSibling;
+
+        if (successMessage?.classList.contains("success-message")) {
+            successMessage.remove();
+        }
+    });
+}

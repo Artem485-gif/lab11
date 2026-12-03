@@ -105,7 +105,7 @@
             <section id="review" aria-labelledby="review-title">
                 <h2 id="review-title">Залишити відгук</h2>
 
-                <form action="details.html" method="get" autocomplete="on">
+                <form id="review-form" novalidate autocomplete="on">
                     <fieldset>
                         <legend>Ваші дані</legend>
 
@@ -177,7 +177,7 @@
                         <p>
                             <label for="review-text">Ваш відгук:</label>
                             <textarea id="review-text" name="review" rows="5" cols="50"
-                                minlength="10" maxlength="1000"
+                                minlength="20" maxlength="1000"
                                 placeholder="Напишіть свої враження..." required></textarea>
                         </p>
 
@@ -206,6 +206,7 @@
     <script type="module" src="js/details.js"></script>
 </body>
 </html>
+
 
 
 

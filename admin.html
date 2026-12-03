@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Навчальна сторінка адміністрування каталогу фільмів.">
+    <meta name="description" content="Адміністрування каталогу фільмів і серіалів.">
     <title>Адміністрування | FILM CATALOG</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
     <header>
-        <h1>Адміністрування каталогу фільмів</h1>
-        <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Вона демонструє керування елементами каталогу без реального збереження даних на сервері.</p>
+        <h1>Адміністрування каталогу фільмів і серіалів</h1>
+        <p>Навчальна імітація адміністративного інтерфейсу для керування каталогом.</p>
         <nav aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Головна</a></li>
@@ -24,6 +24,7 @@
             <a href="index.html">Головна</a>
             <span>Адміністрування</span>
         </nav>
+
         <section aria-labelledby="catalog-heading">
             <h2 id="catalog-heading">Елементи каталогу</h2>
 
@@ -32,7 +33,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Назва</th>
-                        <th scope="col">Категорія</th>
+                        <th scope="col">Тип</th>
                         <th scope="col">Тривалість, хв</th>
                         <th scope="col">Наявність</th>
                         <th scope="col">Дії</th>
@@ -44,67 +45,75 @@
                         <td>Фільм</td>
                         <td>192</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-1">Редагувати Аватар 2: Шлях води</a></td>
+                        <td><a href="admin-edit.html?id=movie-1">Редагувати</a></td>
                     </tr>
                     <tr>
                         <td>Мис страху</td>
-                        <td>Фільм</td>
-                        <td>128</td>
+                        <td>Серіал</td>
+                        <td>—</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-2">Редагувати Мис страху</a></td>
+                        <td><a href="admin-edit.html?id=movie-2">Редагувати</a></td>
                     </tr>
                     <tr>
                         <td>Таємниця бункера</td>
                         <td>Серіал</td>
-                        <td>50</td>
+                        <td>—</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-3">Редагувати Таємниця бункера</a></td>
+                        <td><a href="admin-edit.html?id=movie-3">Редагувати</a></td>
                     </tr>
                     <tr>
                         <td>Матриця</td>
                         <td>Фільм</td>
                         <td>136</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-4">Редагувати Матриця</a></td>
+                        <td><a href="admin-edit.html?id=movie-4">Редагувати</a></td>
                     </tr>
                     <tr>
                         <td>Гладіатор</td>
                         <td>Фільм</td>
                         <td>155</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-5">Редагувати Гладіатор</a></td>
+                        <td><a href="admin-edit.html?id=movie-5">Редагувати</a></td>
                     </tr>
                     <tr>
                         <td>Білі не вміють стрибати</td>
                         <td>Фільм</td>
-                        <td>117</td>
+                        <td>116</td>
                         <td>Так</td>
-                        <td><a href="admin-edit.html?id=movie-6">Редагувати Білі не вміють стрибати</a></td>
+                        <td><a href="admin-edit.html?id=movie-6">Редагувати</a></td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
         <section aria-labelledby="add-heading">
-            <h2 id="add-heading">Додавання нового фільму</h2>
-            <p>Заповніть поля форми для додавання нового елемента до каталогу.</p>
+            <h2 id="add-heading">Додавання нової позиції</h2>
+            <p>Заповніть поля для створення фільму або серіалу.</p>
 
-            <form id="item-form" action="admin.html" method="get" autocomplete="on">
+            <form id="item-form" novalidate autocomplete="on">
+                <div id="item-error-summary"
+                     class="error-summary"
+                     role="alert"
+                     tabindex="-1"
+                     aria-live="assertive"
+                     hidden>
+                </div>
 
                 <fieldset>
                     <legend>Основні дані</legend>
 
                     <p>
-                        <label for="item-code">Код фільму:</label>
+                        <label for="item-code">Код позиції:</label>
                         <input
                             type="text"
                             id="item-code"
                             name="code"
                             required
                             pattern="MOV-[0-9]{3}"
+                            placeholder="MOV-013"
                             aria-describedby="code-hint">
                     </p>
-                    <p id="code-hint">Формат коду: MOV-001. Після MOV- потрібно вказати три цифри.</p>
+                    <p id="code-hint">Формат коду: MOV-001. Код повинен бути унікальним.</p>
 
                     <p>
                         <label for="item-title">Назва фільму або серіалу:</label>
@@ -119,38 +128,84 @@
                     </p>
 
                     <p>
+                        <label for="item-type">Тип матеріалу:</label>
+                        <select id="item-type" name="type" required>
+                            <option value="">Оберіть тип</option>
+                            <option value="film">Фільм</option>
+                            <option value="series">Серіал</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="item-category">Жанр:</label>
+                        <select id="item-category" name="category" required>
+                            <option value="">Оберіть жанр</option>
+                            <option value="Фантастика">Фантастика</option>
+                            <option value="Трилер">Трилер</option>
+                            <option value="Драма">Драма</option>
+                            <option value="Бойовик">Бойовик</option>
+                            <option value="Комедія">Комедія</option>
+                            <option value="Фентезі">Фентезі</option>
+                        </select>
+                    </p>
+
+                    <p>
                         <label for="item-image">Посилання на зображення:</label>
                         <input
                             type="url"
                             id="item-image"
                             name="imageUrl"
                             required
+                            placeholder="https://example.com/poster.jpg"
                             aria-describedby="image-hint">
                     </p>
-                    <p id="image-hint">Введіть повну вебадресу зображення, наприклад https://example.com/poster.jpg.</p>
+                    <p id="image-hint">Введіть повну вебадресу зображення.</p>
 
                     <p>
-                        <label for="item-category">Категорія:</label>
-                        <select id="item-category" name="category" required>
-                            <option value="">Оберіть категорію</option>
-                            <option value="Фільм">Фільм</option>
-                            <option value="Серіал">Серіал</option>
-                            <option value="Мультфільм">Мультфільм</option>
-                            <option value="Документальний фільм">Документальний фільм</option>
-                            <option value="Аніме">Аніме</option>
-                        </select>
+                        <label for="item-image-alt">Альтернативний опис зображення:</label>
+                        <input
+                            type="text"
+                            id="item-image-alt"
+                            name="imageAlt"
+                            maxlength="150">
                     </p>
 
                     <p>
-                        <label for="item-duration">Тривалість у хвилинах:</label>
+                        <label for="item-duration">Тривалість фільму, хвилин:</label>
                         <input
                             type="number"
                             id="item-duration"
                             name="duration"
                             min="1"
-                            max="500"
+                            max="600"
                             step="1"
                             required>
+                    </p>
+
+                    <p>
+                        <label for="item-seasons">Кількість сезонів серіалу:</label>
+                        <input
+                            type="number"
+                            id="item-seasons"
+                            name="seasonCount"
+                            min="1"
+                            max="100"
+                            step="1"
+                            disabled
+                            aria-describedby="seasons-hint">
+                    </p>
+                    <p id="seasons-hint">Для серіалу потрібно вказати щонайменше один сезон.</p>
+
+                    <p>
+                        <label for="item-episodes">Кількість серій у кожному сезоні:</label>
+                        <input
+                            type="number"
+                            id="item-episodes"
+                            name="episodesPerSeason"
+                            min="1"
+                            max="100"
+                            step="1"
+                            disabled>
                     </p>
 
                     <p>
@@ -159,8 +214,7 @@
                             type="number"
                             id="item-year"
                             name="releaseYear"
-                            min="1900"
-                            max="2026"
+                            min="1888"
                             step="1"
                             required>
                     </p>
@@ -171,17 +225,15 @@
                             type="date"
                             id="item-date"
                             name="addedAt"
-                            min="1900-01-01"
-                            max="2026-11-23"
                             required>
                     </p>
                 </fieldset>
 
                 <fieldset>
-                    <legend>Опис і наявність</legend>
+                    <legend>Опис і додаткові властивості</legend>
 
                     <p>
-                        <label for="item-description">Опис фільму:</label>
+                        <label for="item-description">Опис:</label>
                         <textarea
                             id="item-description"
                             name="description"
@@ -191,9 +243,9 @@
                             required
                             aria-describedby="description-hint"></textarea>
                     </p>
-                    <p id="description-hint">Максимальна довжина опису — 1000 символів.</p>
+                    <p id="description-hint">Опис повинен містити від 10 до 1000 символів.</p>
 
-                    <p>
+                    <p class="checkbox-row">
                         <label for="item-stock">
                             <input
                                 type="checkbox"
@@ -201,16 +253,35 @@
                                 name="inStock"
                                 value="true"
                                 checked>
+                            Є в наявності
+                        </label>
+                    </p>
+
+                    <p class="checkbox-row">
+                        <label for="item-watched">
+                            <input
+                                type="checkbox"
+                                id="item-watched"
+                                name="watched"
+                                value="true">
                             Переглянуто
                         </label>
                     </p>
                 </fieldset>
 
                 <p>
-                    <button type="submit">Додати</button>
-                    <button type="reset">Очистити</button>
+                    <button type="submit">Перевірити та переглянути</button>
+                    <button type="reset">Очистити форму</button>
                 </p>
             </form>
+        </section>
+
+        <section id="item-preview-section" aria-labelledby="preview-heading" hidden>
+            <h2 id="preview-heading">Попередній перегляд позиції</h2>
+            <div id="item-preview" aria-live="polite"></div>
+
+            <h3>Об'єкт моделі у форматі JSON</h3>
+            <pre id="item-json"></pre>
         </section>
     </main>
 
@@ -219,9 +290,10 @@
         <p><a href="index.html">Повернутися до каталогу</a></p>
         <p><a href="admin.html">Адміністрування</a></p>
     </footer>
+
+    <script type="module" src="js/admin.js"></script>
 </body>
 </html>
-
 
 
 

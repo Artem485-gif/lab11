@@ -1,4 +1,4 @@
-import { movies } from "./data.js";
+﻿import { movies } from "./data.js";
 import { requireElement } from "./dom.js";
 import { renderCatalog } from "./catalog.js";
 import { setupCatalogActions } from "./actions.js";
@@ -57,11 +57,11 @@ function updateStatistics(items) {
     const categories = countByCategory(items);
 
     watchedCountElement.textContent =
-        `${stats.watchedCount} Р РЋРІР‚вЂњР В Р’В· ${stats.totalCount}`;
+        `${stats.watchedCount} з ${stats.totalCount}`;
 
     averageDurationElement.textContent =
         stats.averageDuration === null
-            ? "Р Р†Р вЂљРІР‚Сњ"
+            ? "Не вказано"
             : formatDuration(Math.round(stats.averageDuration));
 
     totalViewingTimeElement.textContent =
@@ -69,9 +69,10 @@ function updateStatistics(items) {
 
     const categoryText = Object.entries(categories)
         .map(([category, count]) => `${category}: ${count}`)
-        .join(" Р вЂ™Р’В· ");
+        .join(" · ");
 
-    categoryStatsElement.textContent = categoryText || "Р В РЎСљР В Р’ВµР В РЎВР В Р’В°Р РЋРІР‚Сњ Р В РўвЂР В Р’В°Р В Р вЂ¦Р В РЎвЂР РЋРІР‚В¦";
+    categoryStatsElement.textContent =
+        categoryText || "Немає даних для статистики";
 }
 
 function updatePage() {
@@ -98,6 +99,7 @@ filterForm.addEventListener("input", (event) => {
     clearTimeout(searchTimer);
 
     searchTimer = setTimeout(() => {
+                console.count("Debounce: виконання пошуку");
         state = readFilterState();
         updatePage();
     }, 250);
