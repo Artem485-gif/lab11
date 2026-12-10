@@ -122,8 +122,7 @@ export const movies = [
         inStock: false,
         watched: false,
         seasons: []
-    }
-    ,
+    },
     {
         code: "MOV-009",
         title: "Єретик",
@@ -185,3 +184,7 @@ export const movies = [
         seasons: []
     }
 ];
+export function lookupItem(code) {
+    return movies.find((item) => item.code === code) ?? null;
+}
+//# sourceMappingURL=data.js.map

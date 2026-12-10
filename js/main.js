@@ -1,4 +1,5 @@
-﻿import { movies } from "./data.js";
+import { movies } from "./data.js";
+import { debounce } from "./debounce.js";
 import { requireElement } from "./dom.js";
 import { renderCatalog } from "./catalog.js";
 import { setupCatalogActions } from "./actions.js";
@@ -40,7 +41,11 @@ statsDialog.addEventListener("click", (event) => {
 setupCatalogActions(catalog, favoritesCount);
 
 let state = { ...DEFAULT_STATE };
-let searchTimer = null;
+const scheduleSearch = debounce(() => {
+    console.count("Debounce: виконання пошуку");
+    state = readFilterState();
+    updatePage();
+}, 250);
 
 function readFilterState() {
     const formData = new FormData(filterForm);
@@ -96,13 +101,7 @@ filterForm.addEventListener("input", (event) => {
         return;
     }
 
-    clearTimeout(searchTimer);
-
-    searchTimer = setTimeout(() => {
-                console.count("Debounce: виконання пошуку");
-        state = readFilterState();
-        updatePage();
-    }, 250);
+    scheduleSearch();
 });
 
 filterForm.addEventListener("change", (event) => {
@@ -117,13 +116,13 @@ filterForm.addEventListener("change", (event) => {
 filterForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    clearTimeout(searchTimer);
+    scheduleSearch.cancel();
     state = readFilterState();
     updatePage();
 });
 
 filterForm.addEventListener("reset", () => {
-    clearTimeout(searchTimer);
+    scheduleSearch.cancel();
     state = { ...DEFAULT_STATE };
     updatePage();
 });
